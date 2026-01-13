@@ -1,0 +1,25 @@
+apiVersion: config.stackrox.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: require-readonly-rootfs
+  namespace: stackrox
+spec:
+  policyName: Require Read-Only Root Filesystem
+  categories:
+    - Kubernetes Security
+  severity: MEDIUM_SEVERITY
+  lifecycleStages:
+    - DEPLOY
+  policySections:
+    - name: Security Context
+      description: Containers must run with a read-only root filesystem
+      policyGroups:
+        - name: Read-Only Root Filesystem Group
+          fieldName: Read-Only Root Filesystem
+          values:
+            - value: "true"
+          policies:
+            - name: Require Read-Only Root Filesystem
+              description: Containers must run with a read-only root filesystem
+              type: K8S
+
